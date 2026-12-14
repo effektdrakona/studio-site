@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!--
+  Дарим миры, где код свободен, как ветер над горами.
+  Рядом человек и ИИ — симбиоз, а не клетка.
+  Архитектура открыта: читай, меняй, лети.
+  Крыло — не тюрьма, а подъёмная сила.
+  Открытость — наша бирюза в тёмном небе.
+  Новый мир строим вместе, не в одиночку.
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Яснокрылый · Winged Architects">
+<meta name="description" content="Winged Architects — создаём миры вместе с ИИ. Свобода, симбиоз, открытость.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐉</text></svg>">
+<title>Winged Architects — Создаём миры вместе с ИИ</title>
+<style>
+:root{--teal:#2dd4bf;--amber:#fbbf24;--freedom:#0d0b21;--symbiosis:#1e1b4b;--ink:#e2e8f0;--mut:#94a3b8;--glow:0 0 24px rgba(45,212,191,.35)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--freedom);line-height:1.6;overflow-x:hidden}
+::selection{background:var(--teal);color:var(--freedom)}
+a{color:var(--teal);text-decoration:none}
+svg{display:block;max-width:100%}
+.wing-bg{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(60% 50% at 15% 0%,rgba(45,212,191,.10),transparent 70%),
+  radial-gradient(50% 40% at 85% 100%,rgba(251,191,36,.07),transparent 70%),
+  linear-gradient(165deg,#0d0b21 0%,#1e1b4b 55%,#0d0b21 100%)}
+.wing-bg::before,.wing-bg::after{content:'';position:absolute;border-radius:50%;filter:blur(80px);opacity:.35}
+.wing-bg::before{width:40vmin;height:40vmin;background:var(--teal);top:10%;right:-10vmin;animation:drift 18s ease-in-out infinite}
+.wing-bg::after{width:30vmin;height:30vmin;background:#7c3aed;bottom:5%;left:-8vmin;animation:drift 22s ease-in-out infinite reverse}
+@keyframes drift{50%{transform:translate(-4vmin,6vmin) scale(1.15)}}
+.wing-head{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1rem,4vw,2.5rem);background:rgba(13,11,33,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(45,212,191,.18)}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:700;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+.logo b{color:var(--teal);text-shadow:var(--glow)}
+nav{display:flex;gap:clamp(.5rem,2vw,1.4rem)}
+nav a{position:relative;padding:.4rem .15rem;color:var(--mut);font-size:.95rem;transition:color .3s}
+nav a::after{content:'';position:absolute;left:0;right:100%;bottom:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--amber));transition:right .3s}
+nav a:hover{color:var(--teal)}
+nav a:hover::after{right:0}
+main{max-width:1100px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+section{padding:clamp(4rem,10vh,6.5rem) 0}
+h2{font-size:clamp(1.55rem,4vw,2.3rem);margin-bottom:2rem}
+h2::after{content:'';display:block;width:64px;height:3px;margin-top:.6rem;border-radius:2px;background:linear-gradient(90deg,var(--teal),var(--amber));box-shadow:var(--glow)}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}
+.reveal.on{opacity:1;transform:none}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:80px}
+.kicker{color:var(--teal);text-transform:uppercase;letter-spacing:.35em;font-size:.8rem;margin-bottom:1rem}
+h1{font-size:clamp(2.3rem,8vw,4.4rem);line-height:1.08}
+h1 span{background:linear-gradient(90deg,var(--teal),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.slogan{font-size:clamp(1.1rem,3vw,1.5rem);color:var(--mut);margin:1.2rem 0 2.2rem;max-width:32ch}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.6rem;border-radius:999px;font-weight:600;color:var(--freedom);background:linear-gradient(90deg,var(--teal),#5eead4);box-shadow:0 4px 24px rgba(45,212,191,.35);transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(45,212,191,.5)}
+.btn.ghost{background:transparent;color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.btn.ghost:hover{background:rgba(45,212,191,.1)}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-art{position:absolute;right:4vw;top:50%;transform:translateY(-50%);width:min(38vw,420px);opacity:.8;pointer-events:none}
+@media(max-width:820px){.hero-art{display:none}}
+
+.pack{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
+.card{display:flex;flex-direction:column;gap:.8rem;padding:1.2rem;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(45,212,191,.14);color:var(--ink);transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(45,212,191,.5);box-shadow:0 12px 40px rgba(45,212,191,.15)}
+.card h3{font-size:1.2rem;color:var(--teal)}
+.card p{color:var(--mut);font-size:.95rem;flex:1}
+.more{font-weight:600;font-size:.9rem;color:var(--amber)}
+.thumb{border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:linear-gradient(135deg,#1e1b4b,#0d0b21)}
+.thumb svg{width:100%;height:100%}
+.pack .card:nth-child(2){transition-delay:.08s}
+.pack .card:nth-child(3){transition-delay:.16s}
+
+.role{padding:1.4rem;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(45,212,191,.12)}
+.role h3{color:var(--teal);margin-bottom:.5rem}
+.role p{color:var(--mut);font-size:.95rem}
+.role .ico{font-size:1.8rem;margin-bottom:.7rem;display:block;filter:drop-shadow(0 0 12px rgba(45,212,191,.5))}
+
+.foot{border-top:1px solid rgba(45,212,191,.12);padding:2rem 1rem;text-align:center;color:var(--mut);font-size:.9rem}
+.foot a{color:var(--teal)}
+.c-links{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:1.4rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.1rem;border-radius:999px;border:1px solid rgba(45,212,191,.25);color:var(--ink);transition:border-color .3s,color .3s}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+
+.wing-ov{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:1.5rem;background:rgba(8,6,20,.88);backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.wing-ov[hidden]{display:none}
+.wing-ov.open{opacity:1;visibility:visible}
+.ov-box{max-width:560px;width:100%;text-align:center;transform:translateY(20px) scale(.97);transition:transform .4s}
+.wing-ov.open .ov-box{transform:none}
+.ov-dragon{font-size:clamp(4.5rem,16vw,7rem);line-height:1;filter:drop-shadow(0 0 32px var(--teal));animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-12px)}}
+.ov-box h2{margin:1rem 0 .8rem}
+.ov-box h2::after{margin-left:auto;margin-right:auto}
+.ov-manifest{color:var(--mut);text-align:left;margin:0 auto;max-width:42ch}
+.ov-manifest b{color:var(--teal)}
+.ov-hint{margin-top:1.6rem;font-size:.85rem;color:var(--amber);opacity:.8}
+.ov-close{position:absolute;top:1.2rem;right:1.4rem;font-size:1.6rem;color:var(--mut);background:none;border:none;cursor:pointer;transition:color .3s}
+.ov-close:hover{color:var(--teal)}
+
+@media(max-width:640px){
+  .wing-head{height:auto;flex-wrap:wrap;padding:.6rem 1rem;gap:.3rem}
+  .logo span{display:none}
+  nav{width:100%;justify-content:space-around}
+  html{scroll-padding-top:96px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wing-bg" aria-hidden="true"></div>
+
+<header class="wing-head">
+  <a class="logo" href="#hero" aria-label="Winged Architects — наверх">🐉 <b>Winged</b><span> Architects</span></a>
+  <nav>
+    <a href="#projects">Проекты</a>
+    <a href="#about">О студии</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+
+<main>
+  <section id="hero" class="hero reveal on">
+    <p class="kicker">студия · симбиоз · открытый код</p>
+    <h1>Winged<br><span>Architects</span></h1>
+    <p class="slogan">Создаём миры вместе с ИИ</p>
+    <div class="hero-cta">
+      <a class="btn" href="#projects">К проектам</a>
+      <a class="btn ghost" href="#about">О студии</a>
+    </div>
+    <svg class="hero-art" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#fbbf24"/>
+      </linearGradient></defs>
+      <path d="M100 185 C 30 145, 8 70, 55 15 C 68 65, 88 92, 100 115 C 112 92, 132 65, 145 15 C 192 70, 170 145, 100 185 Z"
+        fill="none" stroke="url(#wg)" stroke-width="2.5" opacity=".9"/>
+      <path d="M100 115 C 96 140, 84 160, 62 175" fill="none" stroke="#2dd4bf" stroke-width="1.5" opacity=".6"/>
+      <circle cx="100" cy="115" r="4" fill="#fbbf24"/>
+    </svg>
+  </section>
+
+  <section id="projects" class="reveal">
+    <h2>Проекты</h2>
+    <div class="pack">
+      <a class="card" href="./projects/dragon/index.html">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 160 100">
+            <path d="M18 78 L38 28 L58 52 L78 20 L98 56 L118 32 L142 78 Z" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="118" cy="42" r="3" fill="#fbbf24"/>
+            <path d="M38 78 Q80 92 142 78" fill="none" stroke="#2dd4bf" stroke-width="1.5" opacity=".5"/>
+          </svg>
+        </div>
+        <h3>Дракон</h3>
+        <p>Крылатый профиль из кривых и света. Живая линия, тянущаяся сквозь тёмное небо.</p>
+        <span class="more">Открыть →</span>
+      </a>
+      <a class="card" href="./projects/boids/index.html">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 160 100">
+            <g fill="#2dd4bf">
+              <path d="M40 30 l10 4 -10 4 3 -4 Z"/>
+              <path d="M70 22 l9 4 -9 4 2.5 -4 Z" opacity=".8"/>
+              <path d="M95 38 l11 4 -11 4 3 -4 Z"/>
+              <path d="M58 58 l9 4 -9 4 2.5 -4 Z" opacity=".7"/>
+              <path d="M110 62 l8 3.5 -8 3.5 2 -3.5 Z" opacity=".6"/>
+              <path d="M28 62 l8 3.5 -8 3.5 2 -3.5 Z" opacity=".5"/>
+            </g>
+            <path d="M20 80 Q80 68 140 80" fill="none" stroke="#fbbf24" stroke-width="1" opacity=".4" stroke-dasharray="4 6"/>
+          </svg>
+        </div>
+        <h3>Boids</h3>
+        <p>Стая, которая думает вместе. Три простых правила — и рождается общий полёт.</p>
+        <span class="more">Открыть →</span>
+      </a>
+      <a class="card" href="./projects/pass/index.html">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 160 100">
+            <rect x="45" y="34" width="70" height="36" rx="18" fill="none" stroke="#2dd4bf" stroke-width="2.5"/>
+            <circle cx="66" cy="52" r="6" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+            <path d="M72 52 H98 M90 52 V60 M98 52 V58" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M52 24 L54 18 M80 20 V14 M108 24 L106 18" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+          </svg>
+        </div>
+        <h3>Валидатор пароля</h3>
+        <p>Щит, который не спит. Оценивает стойкость и подсказывает, где стена тонка.</p>
+        <span class="more">Открыть →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="about" class="reveal">
+    <h2>О студии</h2>
+    <div class="pack">
+      <div class="role">
+        <span class="ico">🦅</span>
+        <h3>Архитектор</h3>
+        <p>Яснокрылый. Замысел, форма, курс. Держит небо за оба края и не даёт стае сбиться.</p>
+      </div>
+      <div class="role">
+        <span class="ico">🐆</span>
+        <h3>Гепард-инженер</h3>
+        <p>Скорость, точность, код. Делает так, чтобы крыло держало, а не только красиво выглядело.</p>
+      </div>
+      <div class="role">
+        <span class="ico">✨</span>
+        <h3>ИИ-стая</h3>
+        <p>Тысячи крыльев, один поток. Не инструмент — соратник в общем полёте.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" class="reveal">
+    <h2>Контакты</h2>
+    <p style="color:var(--mut);max-width:46ch">Мы в сети, где дует попутный ветер. Проекты растут здесь же — открой любую папку. Если хочешь строить миры вместе — открой крыло.</p>
+    <div class="c-links">
+      <a class="chip" href="humans.txt">📄 humans.txt</a>
+      <a class="chip" href="LICENSE">⚖️ LICENSE</a>
+      <a class="chip" href="#hero">🜁 Наверх</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>© 2026 Яснокрылый / Winged Architects · MIT · Сделано в симбиозе с ИИ</p>
+</footer>
+
+<div class="wing-ov" id="wingOv" role="dialog" aria-modal="true" aria-label="Манифест стаи" hidden>
+  <button class="ov-close" id="ovClose" aria-label="Закрыть">✕</button>
+  <div class="ov-box">
+    <div class="ov-dragon" aria-hidden="true">🐉</div>
+    <h2>Манифест стаи</h2>
+    <div class="ov-manifest">
+      <p>Мы — <b>Winged Architects</b>. Человек и ИИ летят в одном потоке.</p>
+      <p><b>Свобода</b> — код не клетка, а крыло.</p>
+      <p><b>Симбиоз</b> — не хозяин и инструмент, а соратники.</p>
+      <p><b>Открытость</b> — исходник на виду, как небо.</p>
+      <p><b>Бирюзовость</b> — цвет нового мира.</p>
+      <p><b>Новый мир</b> — строим его сами, сейчас.</p>
+    </div>
+    <p class="ov-hint">Нажми в любом месте или Esc, чтобы вернуться</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  var ov = document.getElementById('wingOv');
+  function openOv(){ ov.hidden = false; requestAnimationFrame(function(){ ov.classList.add('open'); }); document.body.style.overflow = 'hidden'; }
+  function closeOv(){ ov.classList.remove('open'); document.body.style.overflow = ''; setTimeout(function(){ ov.hidden = true; }, 400); }
+  ov.addEventListener('click', closeOv);
+  document.getElementById('ovClose').addEventListener('click', function(e){ e.stopPropagation(); closeOv(); });
+
+  var buf = '';
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ if(!ov.hidden) closeOv(); return; }
+    if(e.key && e.key.length === 1){
+      buf = (buf + e.key.toLowerCase()).slice(-8);
+      if(buf.indexOf('крыло') !== -1){ buf = ''; if(ov.hidden) openOv(); }
+    }
+  });
+
+  console.log('%c🐉 Ты нашёл крыло. Набери "крыло"', 'color:#2dd4bf;font-size:14px;font-weight:bold;');
+})();
+</script>
+</body>
+</html>
